@@ -1,0 +1,7 @@
+product_id,product_name,brand,category,package_size,alcohol_percentage,launch_date,mrp
+P001,Budweiser,Budweiser,Premium Lager,650ml,5.0,2020-01-15,2400
+P002,Corona Extra,Corona,Premium Lager,355ml,4.5,2020-03-10,2500
+P003,Stella Artois,Stella Artois,Premium Lager,330ml,5.0,2021-06-18,2800
+P004,Hoegaarden,Hoegaarden,Wheat Beer,330ml,4.9,2021-09-12,2600
+P005,Beck's,Beck's,German Lager,500ml,5.0,2022-02-25,2300
+P006,Budweiser Magnum,Budweiser,Strong Beer,650ml,6.5,2023-04-05,3000

@@ -1,0 +1,5 @@
+campaign_id,campaign_name,product_id,start_date,end_date,region,budget,spend,roi
+C001,Summer Blast,P001,2025-06-01,2025-07-31,South,5000000,4850000,22.5
+C002,IPL Bonanza,P002,2025-03-20,2025-05-31,All,8000000,7920000,31.8
+C003,Festive Cheers,P006,2025-10-01,2025-12-31,West,6500000,6100000,27.4
+C004,Weekend Combo,P003,2025-01-01,2025-12-31,All,3000000,2860000,15.6

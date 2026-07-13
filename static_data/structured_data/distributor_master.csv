@@ -1,0 +1,6 @@
+distributor_id,distributor_name,city,state,distributor_type,status
+D001,Elite Beverages,Bangalore,Karnataka,Regional,Active
+D002,ABC Distributors,Mumbai,Maharashtra,National,Active
+D003,South Beverage House,Hyderabad,Telangana,Regional,Active
+D004,Mumbai Traders,Mumbai,Maharashtra,Regional,Active
+D005,Premium Liquor Supply,Delhi,Delhi,National,Active

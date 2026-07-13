@@ -1,0 +1,14 @@
+langgraph>=0.3.30
+langchain>=1.0.0
+langsmith>=0.1.147
+langchain-openai>=0.3.0
+langchain-community>=0.3.31
+langgraph-supervisor>=0.0.1
+chromadb>=0.5.0
+langchain-chroma>=0.1.0
+pandas>=2.2.2
+matplotlib
+pymupdf4llm>=0.0.17
+streamlit>=1.37.1
+python-dotenv>=0.21.0
+pydantic>=2.11.0
