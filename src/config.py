@@ -2,10 +2,7 @@ import os
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from src.observability import configure_langsmith_env
-
 load_dotenv()
-configure_langsmith_env()
 
 llm_main = ChatOpenAI(
     model=os.environ.get("OPENAI_GPT4o_MODEL", "gpt-4o"),

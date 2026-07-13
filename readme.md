@@ -131,19 +131,11 @@ cp .env.example .env
 Required variables:
 
 ```
-AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
-AZURE_OPENAI_API_KEY=<your-api-key>
-AZURE_OPENAI_API_VERSION=2024-02-01
-
-GPT_4o_AZURE_DEPLOYMENT=<gpt-4o-deployment-name>
-GPT_4o_MODEL=gpt-4o
-
-GPT_4o_mini_AZURE_DEPLOYMENT=<gpt-4o-mini-deployment-name>
-GPT_4o_mini_MODEL=gpt-4o-mini
-
-TEXT_EMBEDDING_MODEL=<text-embedding-deployment-name>
-
-TAVILY_API_KEY=<your-tavily-api-key>
+OPENAI_API_KEY="your-openai-api-key"
+OPENAI_GPT4o_MODEL="gpt-4o"
+OPENAI_GPT4o_mini_MODEL="gpt-4o-mini"
+OPENAI_EMBEDDING_MODEL="text-embedding-3-small"
+TAVILY_API_KEY="your-tavily-api-key"
 ```
 
 ### 3. Build the data layer (run once)
@@ -192,37 +184,6 @@ The **Orchestrator** decides which agents to run based on the query. Routing is 
 | Graceful degradation | After 2 failed retries, returns a partial answer with caveats |
 | Out-of-scope handling | Preprocessor classifies and responds without calling any agents |
 
----
-
-## Example Queries
-
-```
-# SQL
-"What are the top 5 products by total revenue?"
-"Which region had the highest sales in Q1 2025?"
-"Which distributor had the highest discount percentage?"
-
-# RAG
-"What does the annual report say about AB InBev's future outlook?"
-"What are the key action items from the April 2025 meeting minutes?"
-"Summarize the Budweiser Magnum product launch strategy."
-
-# Search
-"What are the latest beer market trends in India in 2025?"
-"Who are AB InBev's main competitors globally?"
-
-# Chart (SQL + Code)
-"Plot a bar chart of total revenue by product."
-"Show me a pie chart of campaign spend by region."
-
-# Hybrid (SQL + RAG)
-"How does our actual sales performance compare to the annual report recommendations?"
-
-# Greeting
-"Hello! What can you help me with?"
-```
-
----
 
 ## Models Used
 
