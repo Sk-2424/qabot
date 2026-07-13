@@ -64,6 +64,22 @@ User Query
                   fail (exhausted)   → Graceful Fallback → END
 ```
 
+
+## Node Functionality
+
+| Node | Model | What it does |
+|---|---|---|
+| **Preprocessor** | GPT-4o-mini | Rewrites query (typos, aliases), detects language, classifies intent, extracts entities. For greetings / out-of-scope / clarification: writes reply directly to state and exits — no downstream nodes run. |
+| **Orchestrator** | GPT-4o | Emits a single `AgentPlan` (which agents to call + a focused hint for each). The only routing decision in the pipeline; all downstream flow is deterministic from here. On retry, receives `validation_issues` and adjusts the plan. |
+| **SQL Agent** | GPT-4o-mini | ReAct loop: generates SELECT query → validates (syntax + blocklist) → executes on read-only SQLite → summarises result. Retries with a simpler query if the first returns empty. |
+| **RAG Agent** | GPT-4o-mini | ReAct loop: embeds `rag_hint`, retrieves top-5 chunks from ChromaDB, summarises with inline source citations. Supports optional doc-type filter (e.g. `annual_report` only). |
+| **Search Agent** | GPT-4o-mini | ReAct loop: runs Tavily web search for external / real-time information (trends, competitors, news). Cites source URLs. Rephrases and retries if first results are weak. |
+| **Phase 2 Router** | None | Pure Python convergence point. Checks `use_code=True` AND data exists (`sql_agent_output` or `rag_result` non-empty) → routes to Code Agent. Otherwise straight to Synthesizer. |
+| **Code Agent** | GPT-4o-mini | ReAct loop: generates pandas/matplotlib Python, executes in subprocess sandbox (10s timeout). Pre-injects `df`, `sql_data`, `rag_text`. Charts returned as `IMAGE_B64:...` string. |
+| **Synthesizer** | GPT-4o | Merges all agent results into one markdown answer — tables, units, source citations, 3 follow-up suggestions, in the user's original language. |
+| **Validator** | GPT-4o-mini | Checks for empty answers, numeric contradictions, or fabricated entities. Lenient by design — only hard failures trigger a retry. Max 2 retries; then routes to graceful fallback. |
+| **Memory** | — | `MemorySaver` checkpointer keyed by `thread_id`. `add_messages` reducer preserves full conversation history; preprocessor reads last 5 messages for context continuity. |
+
 ---
 
 ## Key Design Decisions
